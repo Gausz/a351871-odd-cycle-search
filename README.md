@@ -153,6 +153,13 @@ cycles comparable to this one. Please open an issue if you know of one.
   given shape whatever the size of their terms.
 * Optional: formalise the seed lemma in Lean.
 
+## License
+
+Code (`src/`, `scripts/`): [MIT](LICENSE). Results, validation data and this
+text: [CC BY 4.0](LICENSE-DATA). Please cite as *Juan Oliver, "No Small Odd
+Cycles in the A351871 Recurrence", 2026,
+https://github.com/Gausz/a351871-odd-cycle-search*.
+
 ## Authorship
 
 Juan Oliver. The code and this text were written with the help of AI
