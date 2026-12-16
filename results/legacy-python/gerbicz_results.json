@@ -1,0 +1,15 @@
+{
+  "min_m": 15,
+  "max_m": 501,
+  "steps": 2000,
+  "bits": 512,
+  "last_completed": 501,
+  "counts": {
+    "below_minimum": 426298,
+    "bit_limit": 1531981,
+    "step_limit": 10721,
+    "cycle": 0
+  },
+  "elapsed_seconds": 7272.584,
+  "witness": null
+}

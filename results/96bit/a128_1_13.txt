@@ -1,0 +1,4 @@
+START m=[1,13] steps=100000 capbits=96
+m=[1,13] capbits=96 seeds=2 returned_below=0 escaped_cap=2 step_limit=0 cycle_candidates=0 avg_steps=317.5 elapsed=0s
+peak bit-length of orbits that returned below m:
+RESULT: no odd cycle with minimum in [1,13] and maximum < 2^96

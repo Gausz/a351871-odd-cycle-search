@@ -1,0 +1,13 @@
+START m=[165,213] steps=100000 capbits=96
+RECORD m=165 seed=(177,309) peak_bits=9 peak=309
+RECORD m=165 seed=(185,615) peak_bits=10 peak=615
+RECORD m=165 seed=(305,495) peak_bits=12 peak=2387
+RECORD m=165 seed=(595,511) peak_bits=15 peak=17395
+RECORD m=165 seed=(531,873) peak_bits=18 peak=218283
+RECORD m=171 seed=(2035,2923) peak_bits=19 peak=308055
+RECORD m=173 seed=(1547,533) peak_bits=24 peak=11319015
+RECORD m=191 seed=(1197,6867) peak_bits=25 peak=27828045
+PROGRESS m=213 seeds=79386 returned=20770 escaped=58616 step_limit=0 candidates=0 elapsed=3s
+m=[165,213] capbits=96 seeds=79386 returned_below=20770 escaped_cap=58616 step_limit=0 cycle_candidates=0 avg_steps=213.7 elapsed=3s
+peak bit-length of orbits that returned below m: 8:6 9:264 10:950 11:2323 12:5055 13:9457 14:1947 15:347 16:212 17:80 18:73 19:34 20:5 21:8 23:1 24:4 25:4
+RESULT: no odd cycle with minimum in [165,213] and maximum < 2^96

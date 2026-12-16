@@ -1,0 +1,28 @@
+START m=[7597,8001] steps=100000 capbits=96
+RECORD m=7597 seed=(7659,15123) peak_bits=14 peak=15123
+RECORD m=7597 seed=(7731,15051) peak_bits=15 peak=22649
+RECORD m=7597 seed=(7779,15003) peak_bits=20 peak=736893
+RECORD m=7597 seed=(7869,14913) peak_bits=21 peak=1298613
+RECORD m=7597 seed=(8001,14781) peak_bits=24 peak=9400307
+RECORD m=7597 seed=(19095,18865) peak_bits=26 peak=65674845
+RECORD m=7597 seed=(28365,9595) peak_bits=27 peak=113645535
+RECORD m=7597 seed=(35399,17731) peak_bits=28 peak=162452385
+RECORD m=7597 seed=(22407,61039) peak_bits=30 peak=759335049
+RECORD m=7597 seed=(8993,119867) peak_bits=31 peak=1412135145
+RECORD m=7597 seed=(135793,8189) peak_bits=32 peak=3361622925
+RECORD m=7597 seed=(43149,386631) peak_bits=34 peak=11154016107
+RECORD m=7597 seed=(2370973,1354917) peak_bits=38 peak=200124526745
+RECORD m=7597 seed=(2923461,6041235) peak_bits=40 peak=926691124455
+RECORD m=7601 seed=(1343547,7985871) peak_bits=41 peak=1555128233295
+RECORD m=7633 seed=(25099,8313053) peak_bits=46 peak=49373485890271
+PROGRESS m=7645 seeds=146360244 returned=8323429 escaped=138036815 step_limit=0 candidates=0 elapsed=14204s
+PROGRESS m=7695 seeds=294651574 returned=17276070 escaped=277375504 step_limit=0 candidates=0 elapsed=27806s
+PROGRESS m=7745 seeds=444885744 returned=26123480 escaped=418762264 step_limit=0 candidates=0 elapsed=85251s
+PROGRESS m=7795 seeds=597076910 returned=34815360 escaped=562261550 step_limit=0 candidates=0 elapsed=99053s
+PROGRESS m=7845 seeds=751237306 returned=43983240 escaped=707254066 step_limit=0 candidates=0 elapsed=113296s
+PROGRESS m=7895 seeds=907382356 returned=53193861 escaped=854188495 step_limit=0 candidates=0 elapsed=124540s
+PROGRESS m=7945 seeds=1065519824 returned=62193041 escaped=1003326783 step_limit=0 candidates=0 elapsed=159558s
+PROGRESS m=7995 seeds=1225661054 returned=71647847 escaped=1154013207 step_limit=0 candidates=0 elapsed=174547s
+m=[7597,8001] capbits=96 seeds=1245013826 returned_below=72988083 escaped_cap=1172025743 step_limit=0 cycle_candidates=0 avg_steps=242.6 elapsed=176679s
+peak bit-length of orbits that returned below m: 14:69321 15:200102 16:539997 17:1061375 18:1829327 19:2920206 20:4462946 21:6646336 22:10006493 23:17687452 24:25179503 25:1068537 26:601847 27:331845 28:178639 29:94482 30:50981 31:27151 32:14744 33:7278 34:4496 35:2281 36:1182 37:659 38:427 39:220 40:113 41:61 42:43 43:24 44:6 45:7 46:2
+RESULT: no odd cycle with minimum in [7597,8001] and maximum < 2^96

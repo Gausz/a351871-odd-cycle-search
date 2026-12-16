@@ -1,0 +1,14 @@
+START m=[2203,2251] steps=100000 capbits=96
+RECORD m=2203 seed=(2259,4341) peak_bits=15 peak=24045
+RECORD m=2203 seed=(2367,4233) peak_bits=17 peak=101325
+RECORD m=2203 seed=(2403,4197) peak_bits=20 peak=574413
+RECORD m=2203 seed=(3297,3303) peak_bits=27 peak=106012797
+RECORD m=2203 seed=(9981,9765) peak_bits=29 peak=436522605
+RECORD m=2203 seed=(29141,336841) peak_bits=30 peak=707236995
+RECORD m=2203 seed=(264875,866345) peak_bits=33 peak=7360428759
+RECORD m=2221 seed=(118721,333917) peak_bits=35 peak=33784758903
+RECORD m=2227 seed=(550275,399625) peak_bits=36 peak=43333298907
+PROGRESS m=2251 seeds=12369754 returned=1283010 escaped=11086744 step_limit=0 candidates=0 elapsed=560s
+m=[2203,2251] capbits=96 seeds=12369754 returned_below=1283010 escaped_cap=11086744 step_limit=0 cycle_candidates=0 avg_steps=240.8 elapsed=560s
+peak bit-length of orbits that returned below m: 12:1533 13:5289 14:15717 15:33051 16:57124 17:93136 18:148891 19:247562 20:493650 21:150048 22:16592 23:9309 24:5146 25:2885 26:1411 27:739 28:424 29:267 30:134 31:56 32:24 33:12 34:4 35:4 36:2
+RESULT: no odd cycle with minimum in [2203,2251] and maximum < 2^96
