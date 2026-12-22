@@ -1,0 +1,24 @@
+START m=[9351,9577] steps=100000 capbits=96
+RECORD m=9351 seed=(9357,18687) peak_bits=15 peak=18687
+RECORD m=9351 seed=(9355,37375) peak_bits=18 peak=217327
+RECORD m=9351 seed=(9395,37335) peak_bits=19 peak=448461
+RECORD m=9351 seed=(9495,37235) peak_bits=20 peak=997293
+RECORD m=9351 seed=(9755,36975) peak_bits=22 peak=3060085
+RECORD m=9351 seed=(14715,32015) peak_bits=24 peak=9509835
+RECORD m=9351 seed=(34345,12385) peak_bits=27 peak=82612299
+RECORD m=9351 seed=(12441,90299) peak_bits=32 peak=4189819245
+RECORD m=9351 seed=(98235,449993) peak_bits=34 peak=13824821619
+RECORD m=9351 seed=(318791,358503) peak_bits=36 peak=37517456823
+RECORD m=9351 seed=(1622105,2290263) peak_bits=37 peak=86891863641
+RECORD m=9351 seed=(5948463,4659167) peak_bits=38 peak=194769669115
+RECORD m=9353 seed=(572375,21287771) peak_bits=42 peak=2579568421287
+RECORD m=9361 seed=(7185645,4701045) peak_bits=45 peak=27460492505235
+PROGRESS m=9399 seeds=221678232 returned=11199146 escaped=210479086 step_limit=0 candidates=0 elapsed=18275s
+PROGRESS m=9449 seeds=445730482 returned=23714328 escaped=422016154 step_limit=0 candidates=0 elapsed=37133s
+PROGRESS m=9499 seeds=672171220 returned=35450592 escaped=636720628 step_limit=0 candidates=0 elapsed=90469s
+RECORD m=9547 seed=(5552951,15382391) peak_bits=46 peak=35863047674091
+PROGRESS m=9549 seeds=901012518 returned=47032110 escaped=853980408 step_limit=0 candidates=0 elapsed=110137s
+RECORD m=9567 seed=(10728753,5940563) peak_bits=47 peak=97318962643035
+m=[9351,9577] capbits=96 seeds=1030215224 returned_below=53484258 escaped_cap=976730966 step_limit=0 cycle_candidates=0 avg_steps=242.7 elapsed=123353s
+peak bit-length of orbits that returned below m: 14:21591 15:91986 16:294348 17:614926 18:1047215 19:1719703 20:2645243 21:3949128 22:5810095 23:8951748 24:17139050 25:9873371 26:597724 27:337163 28:180394 29:97623 30:51562 31:28163 32:15431 33:8332 34:4323 35:2402 36:1279 37:610 38:360 39:186 40:172 41:66 42:27 43:11 44:19 45:3 46:2 47:2
+RESULT: no odd cycle with minimum in [9351,9577] and maximum < 2^96

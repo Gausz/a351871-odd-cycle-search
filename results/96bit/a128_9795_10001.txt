@@ -1,0 +1,24 @@
+START m=[9795,10001] steps=100000 capbits=96
+RECORD m=9795 seed=(9795,19581) peak_bits=18 peak=133915
+RECORD m=9795 seed=(10297,58219) peak_bits=20 peak=736041
+RECORD m=9795 seed=(10353,58163) peak_bits=22 peak=4091835
+RECORD m=9795 seed=(10969,57547) peak_bits=24 peak=10023195
+RECORD m=9795 seed=(14035,54481) peak_bits=25 peak=17025129
+RECORD m=9795 seed=(23149,45367) peak_bits=27 peak=68148705
+RECORD m=9795 seed=(63151,44473) peak_bits=30 peak=812542171
+RECORD m=9795 seed=(27777,430379) peak_bits=33 peak=6363752715
+RECORD m=9795 seed=(170245,597319) peak_bits=34 peak=9573745923
+RECORD m=9795 seed=(598827,762387) peak_bits=35 peak=31240997205
+RECORD m=9795 seed=(1042797,2634167) peak_bits=37 peak=91592246895
+RECORD m=9795 seed=(5574807,2930409) peak_bits=39 peak=512800103547
+RECORD m=9797 seed=(2128425,15119871) peak_bits=43 peak=6165086176515
+RECORD m=9821 seed=(5561307,14440947) peak_bits=44 peak=13119391578039
+PROGRESS m=9843 seeds=243211436 returned=12701384 escaped=230510052 step_limit=0 candidates=0 elapsed=19977s
+RECORD m=9861 seed=(1379049,1405821) peak_bits=47 peak=101572786615293
+PROGRESS m=9893 seeds=488913956 returned=26505259 escaped=462408697 step_limit=0 candidates=0 elapsed=40696s
+RECORD m=9929 seed=(2972373,17341245) peak_bits=49 peak=338385579700865
+PROGRESS m=9943 seeds=737121778 returned=37454374 escaped=699667404 step_limit=0 candidates=0 elapsed=96063s
+PROGRESS m=9993 seeds=987838728 returned=50875892 escaped=936962836 step_limit=0 candidates=0 elapsed=118581s
+m=[9795,10001] capbits=96 seeds=1028186634 returned_below=52991514 escaped_cap=975195120 step_limit=0 cycle_candidates=0 avg_steps=242.4 elapsed=123203s
+peak bit-length of orbits that returned below m: 14:13845 15:82710 16:269132 17:566545 18:986722 19:1625038 20:2502007 21:3717000 22:5461766 23:8334589 24:15719612 25:12324861 26:626374 27:350788 28:191874 29:100840 30:53948 31:29412 32:15820 33:8376 34:4678 35:2509 36:1422 37:757 38:380 39:241 40:140 41:54 42:27 43:30 44:1 45:2 47:12 49:2
+RESULT: no odd cycle with minimum in [9795,10001] and maximum < 2^96

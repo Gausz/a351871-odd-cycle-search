@@ -1,6 +1,6 @@
 # No Small Odd Cycles in the A351871 Recurrence
 
-**Juan Oliver** · December 2026 · work in progress (v0.1)
+**Juan Oliver** · December 2026 · work in progress (v0.2)
 
 Exhaustive computational search for periodic orbits made only of odd numbers
 in the recurrence of [OEIS A351871](https://oeis.org/A351871), the object of
@@ -9,7 +9,7 @@ Robert Gerbicz's conjecture.
 ## Result
 
 > **There is no cycle of the A351871 recurrence consisting entirely of odd
-> positive integers whose minimum term is at most 8001 and whose maximum term
+> positive integers whose minimum term is at most 10001 and whose maximum term
 > is less than 2^96 (≈ 7.9·10^28).**
 
 This is a finite, machine-checked statement, not a proof of the conjecture.
@@ -18,11 +18,11 @@ or more, nor about the mixed-parity half of the conjecture.
 
 | | |
 |---|---|
-| odd minima covered | every odd m ≤ 8001 (m < 9 is impossible, see below) |
+| odd minima covered | every odd m ≤ 10001 (m < 9 is impossible, see below) |
 | height cap | 2^96 |
-| seeds checked | 8,591,811,934 |
-| seeds whose orbit fell below m | 594,218,183 |
-| seeds whose orbit passed 2^96 | 7,997,593,751 |
+| seeds checked | 16,799,825,858 |
+| seeds whose orbit fell below m | 1,037,075,567 |
+| seeds whose orbit passed 2^96 | 15,762,750,291 |
 | cycle candidates | **0** |
 | orbits unresolved after 100,000 steps | **0** |
 | highest orbit that came back below its m | 51 bits |
@@ -78,7 +78,7 @@ Arithmetic is exact: unsigned 128-bit integers, with values kept below 2^97.
   re-run on a second machine (Linux, gcc 13.3). All four reproduce the seed,
   return and escape counts exactly. See `validation/`, and run
   `scripts/summarize.py` to recheck them.
-* Blocks from the high range (m ≈ 6000–8000) are still to be cross-checked.
+* Blocks from the high range (m ≈ 6000–10001) are still to be cross-checked.
 
 ## Reproduce
 
@@ -96,8 +96,10 @@ interrupted run be resumed. `python3 scripts/summarize.py` checks that the
 files in `results/96bit/` cover a contiguous range with no gaps and that every
 run is clean.
 
-The main run (m = 15 … 8001) took about 35 hours of computing on one Windows
-laptop with 8 logical processors, with up to 8 ranges running in parallel. The range m ≤ 13 (2 seeds) was run on the
+The main run (m = 15 … 10001) took about 70 hours of computing on one Windows
+laptop with 8 logical processors, with up to 8 ranges running in parallel
+(m = 8003 … 10001 alone: about 34 hours, 8 ranges in parallel).
+The range m ≤ 13 (2 seeds) was run on the
 validation machine.
 
 `sha256(src/anchor128.c) = 69e0568761b2206d180f1c88830be51e1f3658eada4cca0f0fb1099b90142276`
@@ -105,7 +107,7 @@ validation machine.
 ## Observations (empirical, not proved)
 
 * The share of seeds whose orbit comes back below m falls as m grows, from
-  about 19 % for m ≤ 801 to about 6 % near m = 8000.
+  about 19 % for m ≤ 801 to about 5 % near m = 10000.
 * Returning orbits rarely climb high. The record is 51 bits. Its peak
   2189621909888475 is reached from seeds of both m = 3153 and m = 4885, so
   these seeds join the same orbit.
@@ -142,13 +144,12 @@ validation machine.
   distinct prime factors, a height bound in terms of the period, and
   reductions on the number of nonunit gcds per period.
 
-As of 16 December 2026 we found no published computational bound on odd
+As of 22 December 2026 we found no published computational bound on odd
 cycles comparable to this one. Please open an issue if you know of one.
 
 ## Planned
 
 * Cross-check blocks from the high range.
-* Extend the bound to m ≤ 10001.
 * `wordsearch`: a search over periodic gcd words, which finds cycles of a
   given shape whatever the size of their terms.
 * Optional: formalise the seed lemma in Lean.

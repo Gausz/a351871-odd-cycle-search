@@ -1,0 +1,24 @@
+START m=[8595,8859] steps=100000 capbits=96
+RECORD m=8595 seed=(8601,17175) peak_bits=15 peak=17175
+RECORD m=8595 seed=(8595,34355) peak_bits=16 peak=34355
+RECORD m=8595 seed=(8687,51429) peak_bits=20 peak=531999
+RECORD m=8595 seed=(9457,50659) peak_bits=22 peak=3230055
+RECORD m=8595 seed=(13993,46123) peak_bits=24 peak=8471265
+RECORD m=8595 seed=(28693,31423) peak_bits=32 peak=2558239257
+RECORD m=8595 seed=(1149257,1728597) peak_bits=33 peak=8314060275
+RECORD m=8595 seed=(2793081,1413473) peak_bits=34 peak=10143439263
+RECORD m=8595 seed=(3966475,1739275) peak_bits=36 peak=45249076425
+RECORD m=8595 seed=(742833,5625711) peak_bits=38 peak=158506033989
+RECORD m=8601 seed=(112395,12643485) peak_bits=39 peak=386699856495
+RECORD m=8605 seed=(364617,376449) peak_bits=40 peak=644418277095
+RECORD m=8605 seed=(5370141,9713313) peak_bits=44 peak=9015676074273
+PROGRESS m=8643 seeds=187307850 returned=10443629 escaped=176864221 step_limit=0 candidates=0 elapsed=15383s
+PROGRESS m=8693 seeds=376795444 returned=21028548 escaped=355766896 step_limit=0 candidates=0 elapsed=31262s
+PROGRESS m=8743 seeds=568479902 returned=31419199 escaped=537060703 step_limit=0 candidates=0 elapsed=47132s
+RECORD m=8747 seed=(9223813,5270433) peak_bits=46 peak=66906293696343
+PROGRESS m=8793 seeds=762373122 returned=42854785 escaped=719518337 step_limit=0 candidates=0 elapsed=97747s
+RECORD m=8819 seed=(3973263,474171) peak_bits=47 peak=116630492545239
+PROGRESS m=8843 seeds=958487776 returned=53446955 escaped=905040821 step_limit=0 candidates=0 elapsed=115153s
+m=[8595,8859] capbits=96 seeds=1021715758 returned_below=57334602 escaped_cap=964381156 step_limit=0 cycle_candidates=0 avg_steps=242.3 elapsed=122183s
+peak bit-length of orbits that returned below m: 14:38173 15:119800 16:345225 17:715517 18:1242543 19:2014778 20:3088883 21:4600669 22:6853497 23:10955509 24:20919365 25:5226765 26:548430 27:307872 28:166036 29:88687 30:47886 31:25486 32:13944 33:7008 34:4000 35:2003 36:1091 37:711 38:317 39:179 40:103 41:59 42:16 43:10 44:28 45:6 46:3 47:3
+RESULT: no odd cycle with minimum in [8595,8859] and maximum < 2^96
