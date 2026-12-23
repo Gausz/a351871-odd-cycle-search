@@ -51,6 +51,14 @@ static void aff_mul(Aff *r, const Aff *n, const Aff *m) {
     mpz_mul(r->D, n->D, m->D);
 }
 
+/* r = H_g * m, cheaply: H_g = [[0,g,0],[1,1,g^2],[0,0,g]]; r must not alias m */
+static void aff_applyH(Aff *r, unsigned long g, const Aff *m) {
+    mpz_mul_ui(r->a, m->d, g); mpz_mul_ui(r->b, m->e, g); mpz_mul_ui(r->c, m->f, g);
+    mpz_add(r->d, m->a, m->d); mpz_add(r->e, m->b, m->e);
+    mpz_add(r->f, m->c, m->f); mpz_addmul_ui(r->f, m->D, g * g);
+    mpz_mul_ui(r->D, m->D, g);
+}
+
 static mpz_t P, Q, Rr, S, det, xn, yn, X, Y, gx, tx, ty, t;
 static unsigned long long n_words, n_det0, n_det0_line, n_integral, n_cycles;
 static int odd_mode;
@@ -125,7 +133,8 @@ static void build_letters(void) {
     }
 }
 
-static Aff *blk;                 /* blk[k*NG + gi] = H_G * H_1^k */
+static Aff *run;                 /* run[k] = H_1^k   (memory O(K), not O(K*NG)) */
+static Aff *pre;                 /* pre[j] = run[k] * acc[j], reused across G */
 static int NG; static unsigned long *Gs;
 static Aff *acc;                 /* acc[j] = product of first j blocks */
 
@@ -136,7 +145,9 @@ static void rec(int j) {
         try_word(&acc[J]);
         return;
     }
-    for (int k = 0; k <= K; k++)
+    for (int k = 0; k <= K; k++) {
+        if (j > 0 && k < bk[0]) continue;
+        aff_mul(&pre[j], &run[k], &acc[j]);
         for (int gi = 0; gi < NG; gi++) {
             bk[j] = k; bg[j] = Gs[gi];
             /* prune: block 0 must be the least block of the rotation */
@@ -146,9 +157,10 @@ static void rec(int j) {
                 printf("PROGRESS first_block k=%d G=%lu (%ld of %ld) words=%llu cycles=%llu\n", k, Gs[gi], done0, total0, n_words, n_cycles);
                 fflush(stdout);
             }
-            aff_mul(&acc[j + 1], &blk[k * NG + gi], &acc[j]);
+            aff_applyH(&acc[j + 1], Gs[gi], &pre[j]);
             rec(j + 1);
         }
+    }
 }
 
 int main(int argc, char **argv) {
@@ -174,17 +186,12 @@ int main(int argc, char **argv) {
     NG = 0; Gs = malloc(sizeof(unsigned long) * Gmax);
     for (unsigned long g = odd_mode ? 3 : 2; g <= Gmax; g += odd_mode ? 2 : 1) Gs[NG++] = g;
     letters = malloc(sizeof(unsigned long) * (J * (K + 1) + 1));
-    Aff run, H; aff_init(&run); aff_init(&H); aff_id(&run);
     Aff H1; aff_init(&H1); aff_H(&H1, 1);
-    blk = malloc(sizeof(Aff) * (size_t)(K + 1) * NG);
-    for (int k = 0; k <= K; k++) {
-        for (int gi = 0; gi < NG; gi++) {
-            aff_init(&blk[k * NG + gi]); aff_H(&H, Gs[gi]);
-            aff_mul(&blk[k * NG + gi], &H, &run);
-        }
-        Aff nr; aff_init(&nr); aff_mul(&nr, &H1, &run);
-        aff_clear(&run); run = nr;
-    }
+    run = malloc(sizeof(Aff) * (size_t)(K + 1));
+    aff_init(&run[0]); aff_id(&run[0]);
+    for (int k = 1; k <= K; k++) { aff_init(&run[k]); aff_mul(&run[k], &H1, &run[k - 1]); }
+    pre = malloc(sizeof(Aff) * J);
+    for (int j = 0; j < J; j++) aff_init(&pre[j]);
     for (long i = 0; i < (long)(K + 1) * NG; i++) if (i % nparts == part) total0++;
     acc = malloc(sizeof(Aff) * (J + 1));
     for (int j = 0; j <= J; j++) aff_init(&acc[j]);
