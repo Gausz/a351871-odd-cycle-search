@@ -112,7 +112,7 @@ static void try_word(const Aff *M) {
 }
 
 /* blocks */
-static int J, K; static unsigned long Gmax; static long part = 0, nparts = 1, done0 = 0, total0 = 0;
+static int J, K; static unsigned long Gmax; static long part = 0, nparts = 1, done0 = 0, total0 = 0, resume0 = 0;
 static int bk[8]; static unsigned long bg[8];
 static int canonical(void) {   /* block sequence is the lexicographically least rotation */
     for (int s = 1; s < J; s++) {
@@ -153,7 +153,8 @@ static void rec(int j) {
             /* prune: block 0 must be the least block of the rotation */
             if (j > 0 && (bk[j] < bk[0] || (bk[j] == bk[0] && bg[j] < bg[0]))) continue;
             if (j == 0 && ((long)k * NG + gi) % nparts != part) continue;
-            if (j == 0 && ++done0 % 50 == 0) {
+            if (j == 0 && ++done0 < resume0) continue;   /* already done in an earlier run */
+            if (j == 0 && done0 % 50 == 0) {
                 printf("PROGRESS first_block k=%d G=%lu (%ld of %ld) words=%llu cycles=%llu\n", k, Gs[gi], done0, total0, n_words, n_cycles);
                 fflush(stdout);
             }
@@ -178,8 +179,9 @@ int main(int argc, char **argv) {
         if (!n_cycles) printf("no cycle with this word (det=0: %llu, integral: %llu)\n", n_det0, n_integral);
         return 0;
     }
-    if (argc != 5 && argc != 7) { fprintf(stderr, "usage: %s odd|any J K Gmax [part nparts] | word g1,g2,...\n", argv[0]); return 1; }
-    if (argc == 7) { part = atol(argv[5]); nparts = atol(argv[6]); if (nparts < 1 || part < 0 || part >= nparts) { fprintf(stderr, "bad part\n"); return 1; } }
+    if (argc != 5 && argc != 7 && argc != 8) { fprintf(stderr, "usage: %s odd|any J K Gmax [part nparts [resume_from]] | word g1,g2,...\n", argv[0]); return 1; }
+    if (argc == 8) resume0 = atol(argv[7]);
+    if (argc >= 7) { part = atol(argv[5]); nparts = atol(argv[6]); if (nparts < 1 || part < 0 || part >= nparts) { fprintf(stderr, "bad part\n"); return 1; } }
     odd_mode = !strcmp(argv[1], "odd");
     J = atoi(argv[2]); K = atoi(argv[3]); Gmax = strtoul(argv[4], 0, 10);
     if (J < 1 || J > 8 || K < 0 || Gmax < 2) { fprintf(stderr, "bad arguments\n"); return 1; }
@@ -196,12 +198,14 @@ int main(int argc, char **argv) {
     acc = malloc(sizeof(Aff) * (J + 1));
     for (int j = 0; j <= J; j++) aff_init(&acc[j]);
     aff_id(&acc[0]);
-    printf("START mode=%s J=%d K=%d Gmax=%lu part=%ld/%ld\n", argv[1], J, K, Gmax, part, nparts); fflush(stdout);
+    printf("START mode=%s J=%d K=%d Gmax=%lu part=%ld/%ld\n", argv[1], J, K, Gmax, part, nparts);
+    if (resume0) printf("RESUME from first-block entry %ld (entries before it were done in an earlier run; add that run's words= at this entry)\n", resume0);
+    fflush(stdout);
     rec(0);
     printf("words=%llu det_zero=%llu (consistent lines=%llu) integral=%llu cycles=%llu\n", n_words, n_det0, n_det0_line, n_integral, n_cycles);
     if (n_cycles == 0 && n_det0_line == 0)
-        printf("RESULT: no %scycle with %d non-unit gcd(s) per period, unit runs <= %d, gcds <= %lu (part %ld of %ld)\n",
-               odd_mode ? "odd " : "", J, K, Gmax, part, nparts);
+        printf("RESULT: no %scycle with %d non-unit gcd(s) per period, unit runs <= %d, gcds <= %lu (part %ld of %ld%s)\n",
+               odd_mode ? "odd " : "", J, K, Gmax, part, nparts, resume0 ? ", resumed" : "");
     else if (n_det0_line) printf("NOTE: %llu singular words with a line of fixed points need separate treatment\n", n_det0_line);
     return 0;
 }
