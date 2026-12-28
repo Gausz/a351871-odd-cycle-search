@@ -147,11 +147,34 @@ validation machine.
 As of 22 December 2026 we found no published computational bound on odd
 cycles comparable to this one. Please open an issue if you know of one.
 
+## Second search: gcd words (`wordsearch`)
+
+Write the gcds of one period of a cycle as a word, e.g. `1,1,1,7,1,1,3`.
+Each step is an affine map, so a word fixes the cycle as the fixed point of
+the product of its maps: at most one candidate per word (singular words are
+treated exactly). `src/wordsearch.c` (GMP) enumerates words up to rotation,
+solves for the candidate and replays the real recurrence to confirm it.
+Unlike the anchor bound, a result here holds **whatever the size of the terms**.
+
+Validation (`validation/validation_wordsearch.txt`): from their words it
+recovers all 8 known mixed cycles (periods 3, 3, 9, 12, 29, 155, 802, 2901),
+and a blind enumeration rediscovers the period-3 and period-9 cycles.
+
+Results so far (all with 0 cycles and 0 singular lines):
+
+| Non-unit gcds per period | Unit runs | Gcds | Words checked | Files |
+|---|---|---|---|---|
+| 1 | <= 2000 | odd, <= 100001 | 100,050,000 | `results/wordsearch/ws_J1_K2000_G100001.txt` |
+| 2 | <= 500 | odd, <= 3001 | 282,376,500,750 | `results/wordsearch/J2_K500_G3001/` |
+
+The 2-gcd run was interrupted by a power loss and resumed per part
+(`resume_from` argument); its word total equals N(N+1)/2 with N = 501*1500,
+so every word was checked exactly once.
+
 ## Planned
 
 * Cross-check blocks from the high range.
-* `wordsearch`: a search over periodic gcd words, which finds cycles of a
-  given shape whatever the size of their terms.
+* `wordsearch` with 3 non-unit gcds per period.
 * Optional: formalise the seed lemma in Lean.
 
 ## License

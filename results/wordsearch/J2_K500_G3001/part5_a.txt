@@ -1,0 +1,2 @@
+START mode=odd J=2 K=500 Gmax=3001 part=5/8
+INTERRUPTED_AT PROGRESS first_block k=197 G=2597 (37100 of 93937) words=22374518197 cycles=0

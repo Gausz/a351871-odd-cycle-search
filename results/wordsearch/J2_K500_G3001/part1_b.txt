@@ -1,0 +1,4 @@
+START mode=odd J=2 K=500 Gmax=3001 part=1/8
+RESUME from first-block entry 37250 (entries before it were done in an earlier run; add that run's words= at this entry)
+words=12854514195 det_zero=0 (consistent lines=0) integral=0 cycles=0
+RESULT: no odd cycle with 2 non-unit gcd(s) per period, unit runs <= 500, gcds <= 3001 (part 1 of 8, resumed)

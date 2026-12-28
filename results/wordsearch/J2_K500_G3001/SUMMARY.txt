@@ -1,0 +1,9 @@
+wordsearch odd 2 500 3001, split in 8 parts, run on Juan Oliver's laptop (MSYS2 UCRT64, gcc, GMP).
+First run 23-24 Dec 2026, interrupted by a power loss; each part resumed on 28 Dec 2026 with
+  ./wordsearch odd 2 500 3001 i 8 <entry>
+from the last first-block entry recorded before the interruption (partI_a.txt, INTERRUPTED_AT line).
+Words per part = words= at that entry in run a + final words= of run b.
+Sum over the 8 parts = 282,376,500,750 = N(N+1)/2 with N = 501*1500 blocks: every word was checked exactly once.
+Cycles found: 0. Singular words with a line of fixed points: 0.
+RESULT: no all-odd cycle of the A351871 recurrence has exactly 2 non-unit gcds per period with
+unit runs <= 500 and gcds <= 3001 (whatever the size of its terms).

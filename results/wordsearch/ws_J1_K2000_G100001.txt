@@ -1,0 +1,3 @@
+START mode=odd J=1 K=2000 Gmax=100001 part=0/1
+words=100050000 det_zero=0 (consistent lines=0) integral=100010 cycles=0
+RESULT: no odd cycle with 1 non-unit gcd(s) per period, unit runs <= 2000, gcds <= 100001 (part 0 of 1)
