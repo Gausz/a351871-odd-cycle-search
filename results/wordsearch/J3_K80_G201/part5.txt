@@ -1,0 +1,3 @@
+START mode=odd J=3 K=80 Gmax=201 part=5/8
+words=22131070764 det_zero=49 (consistent lines=0) integral=1184 cycles=0
+RESULT: no odd cycle with 3 non-unit gcd(s) per period, unit runs <= 80, gcds <= 201 (part 5 of 8)

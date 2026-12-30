@@ -166,15 +166,16 @@ Results so far (all with 0 cycles and 0 singular lines):
 |---|---|---|---|---|
 | 1 | <= 2000 | odd, <= 100001 | 100,050,000 | `results/wordsearch/ws_J1_K2000_G100001.txt` |
 | 2 | <= 500 | odd, <= 3001 | 282,376,500,750 | `results/wordsearch/J2_K500_G3001/` |
+| 3 | <= 80 | odd, <= 201 | 177,147,005,400 | `results/wordsearch/J3_K80_G201/` |
 
 The 2-gcd run was interrupted by a power loss and resumed per part
 (`resume_from` argument); its word total equals N(N+1)/2 with N = 501*1500,
-so every word was checked exactly once.
+so every word was checked exactly once. Likewise the 3-gcd total equals
+(N^3 + 2N)/3 with N = 81*100, the number of 3-block necklaces.
 
 ## Planned
 
 * Cross-check blocks from the high range.
-* `wordsearch` with 3 non-unit gcds per period.
 * Optional: formalise the seed lemma in Lean.
 
 ## License
